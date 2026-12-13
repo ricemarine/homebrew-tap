@@ -11,7 +11,7 @@ brew install ricemarine/tap/turnlog
 Homebrew adds this tap automatically and verifies the disk image checksum. No GitHub account, GitHub CLI or server is required. Open **Turnlog** in Applications after installation.
 
 - Requires an Apple silicon Mac with macOS 26 or later. The current build supports English (US). Apple speech assets may need a first-time download.
-- This developer build is ad hoc signed and unnotarized. Gatekeeper or organizational policy may prevent launch. Use only on approved devices and follow macOS security prompts.
+- Turnlog 0.5.0 build 9 is Developer ID signed and notarized by Apple. Use it only on approved devices and follow macOS security prompts.
 - Record only with permission. Turnlog can capture the selected microphone and Mac audio from other applications. Transcripts and any retained audio are unencrypted files under `~/Library/Application Support/Turnlog`.
 
 To install in your own Applications folder, use `brew install --cask --appdir="$HOME/Applications" ricemarine/tap/turnlog` instead. Keep only one installed copy.
@@ -20,7 +20,7 @@ For a manual install, download the DMG from the [latest release](https://github.
 
 ## Update or remove
 
-Quit Turnlog before upgrading.
+Quit Turnlog before upgrading. macOS may ask for recording permissions again after the change in signing identity.
 
 ```sh
 brew update && brew upgrade --cask ricemarine/tap/turnlog
