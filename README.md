@@ -11,12 +11,22 @@ brew install ricemarine/tap/turnlog
 Homebrew adds this tap automatically and verifies the disk image checksum. No GitHub account, GitHub CLI or server is required. Open **Turnlog** in Applications after installation.
 
 - Requires an Apple silicon Mac with macOS 26 or later. The current build supports English (US). Apple speech assets may need a first-time download.
-- Turnlog 0.8.1 build 17 is Developer ID signed and notarized by Apple. Use it only on approved devices and follow macOS security prompts.
+- Turnlog 0.9.0 build 18 is Developer ID signed and notarized by Apple. Use it only on approved devices and follow macOS security prompts.
 - Record only with permission. Turnlog can capture the selected microphone and Mac audio from other applications. Transcripts and any retained audio are unencrypted files under `~/Library/Application Support/Turnlog`.
 
 To install in your own Applications folder, use `brew install --cask --appdir="$HOME/Applications" ricemarine/tap/turnlog` instead. Keep only one installed copy.
 
 For a manual install, download the DMG from the [latest release](https://github.com/ricemarine/homebrew-tap/releases/latest) and drag Turnlog into Applications.
+
+## Continue a stopped meeting
+
+Select a finished meeting in the sidebar and click **Continue recording**. To start a separate meeting instead, click **New recording**. While recording, the live view shows the meeting title. **Stop and finalize** processes only the new part. The combined transcript keeps the original title, date, notes, corrections, speaker edits and bookmarks. The timeline excludes the stopped interval. With older transcripts lacking audio and a saved duration, Turnlog uses the last known timestamp. You cannot recover speech from the break.
+
+Each part uses the current sources, cleanup and audio retention settings. Enable **Keep local audio for replay** before recording any part you want to replay or use for future speaker matching. Earlier retained tracks stay intact. **Remove audio** applies to all parts. Re-transcribing a copy requires audio for every part. If a join fails, look for a separate recording in the sidebar. Use this version or newer when editing continued meetings.
+
+With earlier audio available, Turnlog compares short voice samples on this Mac after Stop. It looks only within this meeting and the same audio source. Strong mutual matches reuse an earlier corrected speaker number and any name attached to it. The comparison saves no voice vectors. Similar voices, short samples and changing devices can cause mistakes. Live numbers are provisional. In **Review speakers**, choose a speaker, then **Same speaker as…** and compare before linking. **Undo merge** reverses a link. A link leaves original labels, individual overrides and timestamps intact.
+
+Continuous speech from one speaker appears as a paragraph. Expand a paragraph with its turn count to edit individual turns, or choose **Show all** in **Group turns**. Speaker changes, overlaps, recording joins and gaps longer than 1.2 seconds break paragraphs. Corrected Markdown uses paragraphs. Original Markdown keeps individual turns.
 
 ## Optional Enhanced transcription
 
