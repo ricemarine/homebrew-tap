@@ -1,6 +1,6 @@
 cask "turnlog" do
-  version "0.6.0,11"
-  sha256 "56765cb1da97f5fd91694255e83b1a05eb185281b24ba0381aab4083948e3364"
+  version "0.7.0,12"
+  sha256 "77f0f34671519d1a1be90c728675eb3836b4284c020dd552af7bc9597de4ac6e"
 
   url "https://github.com/ricemarine/homebrew-tap/releases/download/v#{version.csv.first}-#{version.csv.second}/Turnlog-#{version.csv.first}-#{version.csv.second}-arm64.dmg"
   name "Turnlog"
