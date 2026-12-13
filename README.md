@@ -11,7 +11,7 @@ brew install ricemarine/tap/turnlog
 Homebrew adds this tap automatically and verifies the disk image checksum. No GitHub account, GitHub CLI or server is required. Open **Turnlog** in Applications after installation.
 
 - Requires an Apple silicon Mac with macOS 26 or later. The current build supports English (US). Apple speech assets may need a first-time download.
-- Turnlog 0.8.0 build 15 is Developer ID signed and notarized by Apple. Use it only on approved devices and follow macOS security prompts.
+- Turnlog 0.8.1 build 17 is Developer ID signed and notarized by Apple. Use it only on approved devices and follow macOS security prompts.
 - Record only with permission. Turnlog can capture the selected microphone and Mac audio from other applications. Transcripts and any retained audio are unencrypted files under `~/Library/Application Support/Turnlog`.
 
 To install in your own Applications folder, use `brew install --cask --appdir="$HOME/Applications" ricemarine/tap/turnlog` instead. Keep only one installed copy.
@@ -20,7 +20,9 @@ For a manual install, download the DMG from the [latest release](https://github.
 
 ## Optional Enhanced transcription
 
-Standard uses Apple SpeechTranscriber for live captions and final words. To try Parakeet for final words, open **Recording settings → Add Enhanced transcription**. Choose **Download from GitHub** to open the [653 MB model pack](https://github.com/ricemarine/homebrew-tap/releases/download/v0.8.0-15/Parakeet-Ultra.turnlogmodel) in your browser, then **Import pack…** and select the downloaded file. The signed app checks all 29 files before installation and again before use. You can remove the downloaded file after import.
+Click the sliders at the top of the sidebar to open **Recording settings**. Under **Final transcript**, click **Download & Enable Ultra**. Turnlog downloads 653 MB from GitHub inside the app, verifies all 29 files and selects **Enhanced · Ultra**. No browser, sign-in or manual import is needed. Progress and Cancel are available during download. Canceling discards partial data. A retry starts over. Apple remains available if setup fails.
+
+The optional download starts only on request. GitHub sees the file request and network address. Turnlog sends no meeting data or stored credentials. For an offline install, choose **Import pack…** and select a previously saved [model pack](https://github.com/ricemarine/homebrew-tap/releases/download/v0.8.0-15/Parakeet-Ultra.turnlogmodel). An existing 0.8.0 pack works without downloading it again.
 
 Choose **Standard** or **Enhanced** under **Final transcript**. Enhanced keeps live captions on Apple and runs Parakeet Ultra locally on saved tracks and imports. First use may take longer while macOS prepares the model. If the pack fails to load, or recognition fails or returns no words on a track, the app tries Apple and records a warning. The meeting shows the engine used per track. The trash button next to the quality selector moves the installed pack to macOS Trash.
 
