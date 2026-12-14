@@ -1,6 +1,6 @@
 # SpeakerNote
 
-SpeakerNote 0.9.1 (19) is the new name for Turnlog. This Developer ID signed and Apple-notarized release requires Apple silicon and macOS 26 or later.
+SpeakerNote 0.13.0 (23) is a Developer ID signed, Apple-notarized transcription app for Apple silicon and macOS 26 or later.
 
 ## Install
 
@@ -8,32 +8,33 @@ SpeakerNote 0.9.1 (19) is the new name for Turnlog. This Developer ID signed and
 brew install ricemarine/tap/speakernote
 ```
 
-Open SpeakerNote in Applications. Homebrew may ask you to trust the cask. No GitHub sign-in or server is required. Apple manages the English (US) speech assets and may need to download them.
+Homebrew may ask you to trust the cask. No GitHub account is required. You can also [download the signed disk image](https://github.com/ricemarine/homebrew-tap/releases/download/v0.13.0-23/SpeakerNote-0.13.0-23-arm64.dmg).
 
-## Upgrade from the public Turnlog tap
+## Upgrade
 
-Finish recording and quit Turnlog first. SpeakerNote uses the same local meeting library, preferences and optional model pack. Keep one installed copy.
+Finish any recording and quit SpeakerNote or Turnlog first. Both names use the same local library. Keep only one installed copy.
 
 ```sh
 brew update && brew upgrade --cask ricemarine/tap/speakernote
 ```
 
-## Changes
+## What changed
 
-- Start a **New recording** from the sidebar or **Continue recording** beside the current meeting title.
-- Click the meeting title to rename it. Edit notes below the title and manage bookmarks from **Bookmarks**. **Move to Trash** shows a count for multiple selections.
-- Select a recording part to jump silently to its transcript. Use the play button beside a retained track to listen.
-- Speaker detection runs automatically. Click anywhere on **Advanced speaker options** for optional pitch analysis and voice profile preparation. Both default off.
+- **Copy all** includes speaker labels and timestamps. **Select text** lets you copy an excerpt across speakers or switch to **Words only**.
+- **Hide mic duplicates** removes matched microphone lines from both Markdown versions and the new copy controls. Original review still shows every turn.
+- **Mute mic** silences only the SpeakerNote mic track while Mac audio continues. Both optional audio filters default to off. LocalVQE was removed. Re-transcribing a copy uses retained, unfiltered audio.
+- Vocabulary corrections and additional voice samples help with spelling and returning speakers.
+- Optional Zoom desktop matching and mute following use Accessibility permission and visible English controls. Missing signals can silence the mic track. Changes can lag. SpeakerNote mute leaves Zoom live. For a private aside, mute both separately and check each status.
 
 ## Local speech models
 
-Apple Speech handles live captions. In **Recording settings → Final transcript**, choose **Download & Enable Parakeet Ultra** to use the optional 653 MB pack after Stop and for imported files. An existing verified pack works without another download. For offline installation, use **Import pack…** with the [model pack](https://github.com/ricemarine/homebrew-tap/releases/download/v0.8.0-15/Parakeet-Ultra.turnlogmodel) hosted on the older Turnlog release. Download only the model file from that release.
+Apple Speech handles live captions and may need a language download. For enhanced final transcripts, choose **Download & Enable Parakeet Ultra** in Recording settings or use **Import pack…** with the [633 MB v2 pack](https://github.com/ricemarine/homebrew-tap/releases/download/v0.13.0-23/Parakeet-Ultra-v2.turnlogmodel). An existing verified installation still works.
 
-The download contacts GitHub on request. Meeting audio and transcripts stay on this Mac unless you share them. The pack includes [Moondream Parakeet Ultra](https://huggingface.co/moondream/parakeet-ultra) based on NVIDIA Parakeet TDT 0.6B v3, [converted by Fluid Inference](https://huggingface.co/FluidInference/parakeet-ultra-coreml) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [Silero VAD](https://huggingface.co/FluidInference/silero-vad-coreml) under MIT and [LocalVQE](https://huggingface.co/FluidInference/localvqe-coreml) under Apache 2.0.
+The optional download contacts GitHub. The model pack includes [Moondream Parakeet Ultra](https://huggingface.co/moondream/parakeet-ultra), based on NVIDIA Parakeet TDT 0.6B v3, [converted by Fluid Inference](https://huggingface.co/FluidInference/parakeet-ultra-coreml) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), plus [Silero VAD](https://huggingface.co/FluidInference/silero-vad-coreml) under MIT.
 
-Model pack SHA-256 is `5bd2fe102842c3040e76301f2212f3a57e91e0068eb46f5fb0f3a72497b308ae`.
+Model pack SHA-256 is `fc00cb6ba3da75b241bcb6fb6c6010ba006a6a3c0c1a1334648566f08fb7c157`.
 
-Record only with consent and on approved devices. Check speaker labels and timestamps, especially during overlaps. Automated tests use public and synthetic inputs. Physical device switching, permissions, real calls and disconnected operation still need manual verification.
+Record only with permission and on approved devices. Meeting files are local and unencrypted. Check names, duplicate matches and timestamps before sharing. Automated checks use public and synthetic material. Real Zoom behavior, hardware changes, permission prompts and disconnected operation still need manual verification.
 
 ## Uninstall
 

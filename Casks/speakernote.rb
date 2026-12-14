@@ -1,6 +1,6 @@
 cask "speakernote" do
-  version "0.9.1,19"
-  sha256 "a6531563ea019213cd911dd08aae682503760883a43baa75911a88d74e2df953"
+  version "0.13.0,23"
+  sha256 "e8b4626e53ac2a7590d5becce2fa3dd4f619cd3aaf8de7162c8384bf6f2f0a4e"
 
   url "https://github.com/ricemarine/homebrew-tap/releases/download/v#{version.csv.first}-#{version.csv.second}/SpeakerNote-#{version.csv.first}-#{version.csv.second}-arm64.dmg"
   name "SpeakerNote"
