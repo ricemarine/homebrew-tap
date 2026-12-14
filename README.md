@@ -1,6 +1,6 @@
 # SpeakerNote
 
-SpeakerNote 0.15.1 (26) is a Developer ID signed, Apple-notarized transcription app for Apple silicon and macOS 26 or later.
+SpeakerNote 0.15.2 (27) is a Developer ID signed, Apple-notarized transcription app for Apple silicon and macOS 26 or later.
 
 ## Install
 
@@ -8,7 +8,7 @@ SpeakerNote 0.15.1 (26) is a Developer ID signed, Apple-notarized transcription 
 brew install ricemarine/tap/speakernote
 ```
 
-Homebrew may ask you to trust the cask. No GitHub account is required. You can also [download the signed disk image](https://github.com/ricemarine/homebrew-tap/releases/download/v0.15.1-26/SpeakerNote-0.15.1-26-arm64.dmg).
+Homebrew may ask you to trust the cask. No GitHub account is required. You can also [download the signed disk image](https://github.com/ricemarine/homebrew-tap/releases/download/v0.15.2-27/SpeakerNote-0.15.2-27-arm64.dmg).
 
 ## Upgrade
 
@@ -18,13 +18,15 @@ Finish any recording and quit SpeakerNote or Turnlog first. Both names use the s
 brew update && brew upgrade --cask ricemarine/tap/speakernote
 ```
 
-## Review repeated mic lines
+## Long passages and speaker continuity
 
-For an existing meeting, choose **Find mic duplicates…** below the transcript search field. Compare the mic and Mac lines, select the copies and choose **Hide selected**. This uses timed words and works even if you removed the audio. No meeting changes until you confirm.
+For new recordings, leave **Recording settings → Audio cleanup → Hide matching mic duplicates** on. After Stop, SpeakerNote aligns longer passages across repeated words, hesitations and different transcript breaks. Automatic hiding requires evidence from the audio.
 
-For new recordings, leave **Recording settings → Audio cleanup → Hide matching mic duplicates** on. After Stop, SpeakerNote compares whole mic turns with Mac speech across transcript breaks and checks the sound on both tracks. Brief dropouts, extra Mac hesitations and short trailing fragments no longer have to break a match. Uncertain matches can still appear twice, especially with overlapping speech.
+For existing meetings, choose **Find mic duplicates…** below search. The count shows additional candidates found in the saved text, even without audio. Compare them, check for changes in meaning, select mic copies and choose **Hide selected**. Some wording differences are highlighted. Confirmation also turns on hiding for previous matches. **Original** review keeps every line. **Hide mic duplicates** controls Corrected, search, clipboard and Markdown.
 
-**Hide mic duplicates** in review controls Corrected, search, clipboard and Markdown in both versions. **Original** review shows all lines. No additional models, audio filters or Zoom permissions are needed. Live captions are unchanged.
+Continuous speech from the same identified speaker can now stay under one timestamp range beyond a minute. For an unclear fragment of up to three seconds, use **Edit → Join previous** or **Join next** when offered, then **Save**. **Reset turn** clears the correction. Use grouped review to see combined speech. Speaker changes, pauses longer than 1.2 seconds and recording boundaries still break paragraphs.
+
+Short echoes may remain visible and quiet interruptions may be missed. Check Original before sharing. No new models or permissions are needed.
 
 ## Local speech models
 
