@@ -1,6 +1,6 @@
 # SpeakerNote
 
-SpeakerNote 0.14.0 (24) is a Developer ID signed, Apple-notarized transcription app for Apple silicon and macOS 26 or later.
+SpeakerNote 0.15.0 (25) is a Developer ID signed, Apple-notarized transcription app for Apple silicon and macOS 26 or later.
 
 ## Install
 
@@ -8,7 +8,7 @@ SpeakerNote 0.14.0 (24) is a Developer ID signed, Apple-notarized transcription 
 brew install ricemarine/tap/speakernote
 ```
 
-Homebrew may ask you to trust the cask. No GitHub account is required. You can also [download the signed disk image](https://github.com/ricemarine/homebrew-tap/releases/download/v0.14.0-24/SpeakerNote-0.14.0-24-arm64.dmg).
+Homebrew may ask you to trust the cask. No GitHub account is required. You can also [download the signed disk image](https://github.com/ricemarine/homebrew-tap/releases/download/v0.15.0-25/SpeakerNote-0.15.0-25-arm64.dmg).
 
 ## Upgrade
 
@@ -18,14 +18,14 @@ Finish any recording and quit SpeakerNote or Turnlog first. Both names use the s
 brew update && brew upgrade --cask ricemarine/tap/speakernote
 ```
 
-## Zoom participant names
+## Fewer duplicate lines when using speakers
 
-In **Recording settings → Speakers**, enable **Identify Zoom participants for the next recording**. With permission, open Participants in the English Zoom desktop app and click **Test Zoom Connection**. This one-time check reports tile and roster counts, self detection and mute state without recording or saving names.
+Leave **Recording settings → Audio cleanup → Hide matching mic duplicates** on. After Stop, SpeakerNote compares the timing and loudness of both tracks, aligns phrases across transcript breaks and allows small recognition differences. A recurring pattern for the same mic voice can support a borderline match. SpeakerNote still checks each phrase separately.
 
-- SpeakerNote checks participant rows and floating speaker indicators in addition to Zoom tiles. It accounts for delayed speaker indicators when matching remote speech.
-- **Apply strong speaker matches after Stop** can name remote voices in the corrected transcript from repeated speaker indicators or a verified two-person roster. Review and undo matches in **Zoom names**.
-- Longer calls can also produce suggestions from consistent mute patterns. Mute patterns or tile order alone require review.
-- **Follow my Zoom mute** is separate and resets for every recording. Keep Zoom’s toolbar visible. An unclear state can silence your SpeakerNote mic track. Changes may lag. Check both apps separately before a private aside.
+- No new model, Zoom permission or audio filter is needed. Live drafts may still show both copies.
+- **Hide mic duplicates** in a saved meeting is reversible. It affects the corrected transcript, search, copies and both Markdown exports. **Original** review shows every turn.
+- Existing meetings are unchanged. To try the new analysis on a meeting with both tracks retained, select **Audio → Re-transcribe as a copy**.
+- Some duplicates may remain with long or unstable playback delays, short replies or simultaneous speech. Check the original if words appear to be missing.
 
 ## Local speech models
 
