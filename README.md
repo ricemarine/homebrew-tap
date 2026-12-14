@@ -1,6 +1,6 @@
 # SpeakerNote
 
-SpeakerNote 0.15.0 (25) is a Developer ID signed, Apple-notarized transcription app for Apple silicon and macOS 26 or later.
+SpeakerNote 0.15.1 (26) is a Developer ID signed, Apple-notarized transcription app for Apple silicon and macOS 26 or later.
 
 ## Install
 
@@ -8,7 +8,7 @@ SpeakerNote 0.15.0 (25) is a Developer ID signed, Apple-notarized transcription 
 brew install ricemarine/tap/speakernote
 ```
 
-Homebrew may ask you to trust the cask. No GitHub account is required. You can also [download the signed disk image](https://github.com/ricemarine/homebrew-tap/releases/download/v0.15.0-25/SpeakerNote-0.15.0-25-arm64.dmg).
+Homebrew may ask you to trust the cask. No GitHub account is required. You can also [download the signed disk image](https://github.com/ricemarine/homebrew-tap/releases/download/v0.15.1-26/SpeakerNote-0.15.1-26-arm64.dmg).
 
 ## Upgrade
 
@@ -18,14 +18,13 @@ Finish any recording and quit SpeakerNote or Turnlog first. Both names use the s
 brew update && brew upgrade --cask ricemarine/tap/speakernote
 ```
 
-## Fewer duplicate lines when using speakers
+## Review repeated mic lines
 
-Leave **Recording settings → Audio cleanup → Hide matching mic duplicates** on. After Stop, SpeakerNote compares the timing and loudness of both tracks, aligns phrases across transcript breaks and allows small recognition differences. A recurring pattern for the same mic voice can support a borderline match. SpeakerNote still checks each phrase separately.
+For an existing meeting, choose **Find mic duplicates…** below the transcript search field. Compare the mic and Mac lines, select the copies and choose **Hide selected**. This uses timed words and works even if you removed the audio. No meeting changes until you confirm.
 
-- No new model, Zoom permission or audio filter is needed. Live drafts may still show both copies.
-- **Hide mic duplicates** in a saved meeting is reversible. It affects the corrected transcript, search, copies and both Markdown exports. **Original** review shows every turn.
-- Existing meetings are unchanged. To try the new analysis on a meeting with both tracks retained, select **Audio → Re-transcribe as a copy**.
-- Some duplicates may remain with long or unstable playback delays, short replies or simultaneous speech. Check the original if words appear to be missing.
+For new recordings, leave **Recording settings → Audio cleanup → Hide matching mic duplicates** on. After Stop, SpeakerNote compares whole mic turns with Mac speech across transcript breaks and checks the sound on both tracks. Brief dropouts, extra Mac hesitations and short trailing fragments no longer have to break a match. Uncertain matches can still appear twice, especially with overlapping speech.
+
+**Hide mic duplicates** in review controls Corrected, search, clipboard and Markdown in both versions. **Original** review shows all lines. No additional models, audio filters or Zoom permissions are needed. Live captions are unchanged.
 
 ## Local speech models
 
