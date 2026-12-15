@@ -1,6 +1,6 @@
 # SpeakerNote
 
-SpeakerNote 0.15.4 (29) is a Developer ID signed, Apple-notarized transcription app for Apple silicon and macOS 26 or later.
+SpeakerNote 0.15.5 (30) is a Developer ID signed, Apple-notarized transcription app for Apple silicon and macOS 26 or later.
 
 ## Install
 
@@ -8,7 +8,7 @@ SpeakerNote 0.15.4 (29) is a Developer ID signed, Apple-notarized transcription 
 brew install ricemarine/tap/speakernote
 ```
 
-Homebrew may ask you to trust the cask. No GitHub account is required. You can also [download the signed disk image](https://github.com/ricemarine/homebrew-tap/releases/download/v0.15.4-29/SpeakerNote-0.15.4-29-arm64.dmg).
+Homebrew may ask you to trust the cask. No GitHub account is required. You can also [download the signed disk image](https://github.com/ricemarine/homebrew-tap/releases/download/v0.15.5-30/SpeakerNote-0.15.5-30-arm64.dmg).
 
 ## Upgrade
 
@@ -18,15 +18,15 @@ Finish any recording and quit SpeakerNote or Turnlog first. Both names use the s
 brew update && brew upgrade --cask ricemarine/tap/speakernote
 ```
 
-## Matching mic echoes across transcript breaks
+## Opening mic echoes
 
-After Stop, SpeakerNote now checks longer passages when the two tracks have different breaks, repeated words and small spelling differences. It also checks shorter phrases split around an unclear word. Automatic hiding requires local audio evidence. Changed numbers and unmatched endings stay visible.
+SpeakerNote now checks for small differences in capture timing when the microphone track starts ahead of Mac playback. Shared vocabulary corrections can keep a confirmed match hidden when one track includes extra words at either end. The Mac words remain visible.
 
-For new recordings, leave **Recording settings → Audio cleanup → Hide matching mic duplicates** enabled. Your existing Parakeet Ultra pack still works.
+In **Corrected**, use **Hide as echo** on an unconfirmed warning only after checking that the mic line repeats the Mac. This hides the line from Corrected, search, both clipboard versions and Markdown. Open **Original** and choose **Restore mic line** to undo a manual hide. The **Hide mic duplicates** switch controls automatic and manual matches for that meeting.
 
-For an existing transcript, choose **Find mic duplicates…** below search. Check the wording of all selected lines, including linked groups, then choose **Hide selected**. This works even without saved audio. If both tracks are available for each part, **Audio → Re-transcribe as a copy…** repeats the audio checks in a new copy.
+For earlier meetings, **Find mic duplicates…** compares saved words and times. If you kept both tracks for every part, **Audio → Re-transcribe as a copy…** reruns the audio checks in a separate copy.
 
-**Original** review keeps every line. **Hide mic duplicates** controls Corrected, search, clipboard and Markdown. Short echoes can remain and quiet interruptions can be missed. Check Original before sharing.
+Short echoes can remain and quiet interruptions can be missed. Review the original before sharing. No new permissions or models are required.
 
 ## Local speech models
 
